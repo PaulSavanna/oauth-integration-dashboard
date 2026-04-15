@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OAuth Integration Dashboard</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <main class="page shell">
+    <header class="hero card">
+      <div>
+        <p class="eyebrow">Self-contained OAuth workflow demo</p>
+        <h1>OAuth Integration Dashboard</h1>
+        <p class="hero-copy">
+          Reviewable end-to-end demo of OAuth start/callback handling, token refresh,
+          signed webhook intake, manual sync execution, and operational logging.
+        </p>
+      </div>
+      <div class="actions">
+        <button class="button button-primary" id="connect-button" type="button">Connect MockHub</button>
+        <button class="button button-secondary" id="refresh-button" type="button">Refresh</button>
+        <button class="button button-secondary" id="reset-button" type="button">Reset demo</button>
+      </div>
+    </header>
+
+    <section class="metrics" id="summary" aria-label="Dashboard summary"></section>
+
+    <section class="layout">
+      <div class="column stack">
+        <section class="card">
+          <div class="section-header">
+            <div>
+              <h2>Integrations</h2>
+              <p class="muted">Connected accounts, token expiry, and sync controls.</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Provider</th>
+                  <th>Account</th>
+                  <th>Status</th>
+                  <th>Token expiry</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="integrations-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="section-header">
+            <div>
+              <h2>Sync activity</h2>
+              <p class="muted">Latest sync attempts and operational metadata.</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>When</th>
+                  <th>Action</th>
+                  <th>Status</th>
+                  <th>Details</th>
+                </tr>
+              </thead>
+              <tbody id="sync-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <div class="column stack">
+        <section class="card panel-card">
+          <div class="section-header">
+            <div>
+              <h2>Operator access</h2>
+              <p class="muted">Required for connect, sync, and reset actions.</p>
+            </div>
+            <span class="pill pill-neutral" id="operator-status">Not configured</span>
+          </div>
+          <div class="credentials-grid">
+            <label>
+              <span class="field-label">Username</span>
+              <input id="operator-username" type="text" autocomplete="username" />
+            </label>
+            <label>
+              <span class="field-label">Password</span>
+              <input id="operator-password" type="password" autocomplete="current-password" />
+            </label>
+          </div>
+        </section>
+
+        <section class="card panel-card">
+          <div class="section-header">
+            <div>
+              <h2>Webhook tester</h2>
+              <p class="muted">Submit a signed mock webhook payload to the API.</p>
+            </div>
+            <span class="pill pill-neutral" id="webhook-status">Signature required</span>
+          </div>
+          <label class="field-label" for="webhook-secret">Webhook secret</label>
+          <input id="webhook-secret" type="password" autocomplete="off" />
+          <label class="field-label" for="webhook-payload">Webhook payload</label>
+          <textarea id="webhook-payload" spellcheck="false">{
+  "event_type": "integration.sync.completed",
+  "external_id": "hook-demo-001",
+  "status": "received",
+  "payload": {
+    "provider": "mockhub",
+    "items": 3,
+    "message": "Batch sync finished"
+  }
+}</textarea>
+          <div class="actions inline-actions">
+            <button class="button button-primary" id="send-webhook-button" type="button">Send webhook</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="section-header">
+            <div>
+              <h2>Recent webhooks</h2>
+              <p class="muted">Accepted events with database-level duplicate protection.</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>When</th>
+                  <th>Type</th>
+                  <th>External ID</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="webhooks-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" hidden></div>
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mock OAuth Provider</title>
+  <link rel="stylesheet" href="/static/mock-provider.css" />
+</head>
+<body>
+  <main class="card">
+    <div class="badge">MockHub OAuth Provider</div>
+    <h1>Approve demo access</h1>
+    <p>
+      This screen is embedded so the OAuth flow can be reviewed without
+      external accounts or secrets.
+    </p>
+    <p><strong>Workspace:</strong> {{account_name}}</p>
+    <p><strong>Requested scope:</strong> <code>{{scope}}</code></p>
+    <form method="post" action="/mock-provider/approve">
+      <input type="hidden" name="client_id" value="{{client_id}}" />
+      <input type="hidden" name="redirect_uri" value="{{redirect_uri}}" />
+      <input type="hidden" name="state" value="{{state}}" />
+      <button type="submit">Approve access</button>
+    </form>
+  </main>
+</body>
+</html>
